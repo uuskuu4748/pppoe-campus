@@ -1,0 +1,25 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens3: {dhcp4: false, dhcp6: false}
+    ens4: {dhcp4: false, dhcp6: false}
+  bonds:
+    bond0:
+      interfaces: [ens3, ens4]
+      addresses: [10.0.50.4/24]
+      routes:
+        - to: default
+          via: 10.0.50.1
+      nameservers: {addresses: [1.1.1.1, 8.8.8.8]}
+      parameters:
+        mode: active-backup
+        primary: ens3
+        arp-interval: 2000
+        arp-ip-targets: [10.0.50.2, 10.0.50.3]
+        arp-validate: all
+        arp-all-targets: any
+  vlans:
+    bond0.302: {id: 302, link: bond0, link-local: []}
+    bond0.401: {id: 401, link: bond0, link-local: []}
+    bond0.402: {id: 402, link: bond0, link-local: []}
