@@ -8,6 +8,4 @@ GNS3 дээр симуляцын орчинд туршсан 3 tier network ар
 |---|---|
 | `cisco/` | EdgeR (Cisco 7200), CoreSW1, DistSW1 (IOSv-L2). CoreSW2, DistSW2-ийн ялгааг тайлбар мөрөнд заасан |
 | `bng/` | PPPoE сервер (Ubuntu Server, accel-ppp): netplan, accel-ppp.conf, chap-secrets, nftables |
-| `mikrotik/` | LAB401 (RouterOS 7). LAB402, LAB302-д дугаарыг сольж ашиглана |
-
-Нууц үгийг `LAB401_PASS`, `ADMIN_PASS` гэх мэт орлуулагчаар бичсэн. Бодит нууц үгийг энд бүү оруул.
+| `mikrotik/` | LAB401 (RouterOS 7)-ын тохиргоог жишээ болгон оруулсан |
